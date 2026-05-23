@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foto Gallery - Protected</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Password Protection Modal -->
+    <div id="passwordModal" class="modal-overlay">
+        <div class="modal-content">
+            <h1>🔐 Akses Terlindungi</h1>
+            <p>Masukkan password untuk melanjutkan</p>
+            <form id="passwordForm" onsubmit="handlePasswordSubmit(event)">
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    placeholder="Masukkan password..." 
+                    required
+                    autofocus
+                >
+                <button type="submit">Masuk</button>
+            </form>
+            <p class="error-message" id="errorMessage"></p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📷 Foto Gallery</h1>
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-btn" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="musicToggle" class="music-btn" title="Toggle Background Music">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button id="logoutBtn" class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Gallery Container -->
+        <main class="container">
+            <div class="gallery-grid" id="gallery">
+                <!-- Gallery items will be dynamically loaded here -->
+            </div>
+        </main>
+
+        <!-- Image Modal Lightbox -->
+        <div id="imageModal" class="image-modal-overlay hidden">
+            <div class="image-modal-content">
+                <button class="close-modal">&times;</button>
+                <img id="modalImage" src="" alt="">
+                <div class="image-info">
+                    <p id="imageCaption"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
